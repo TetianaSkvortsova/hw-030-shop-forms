@@ -3,12 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://TetianaSkvortsova.github.io/hw-030-shop",
+  "homepage": "https://TetianaSkvortsova.github.io/hw-030-shop-forms",
   "scripts": {
     "start": "vite",
     "build": "vite build",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
+    "deploy": "gh-pages -d dist --remote origin-2",
     "lint": "eslint .",
     "preview": "vite preview"
   },

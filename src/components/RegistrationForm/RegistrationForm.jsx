@@ -8,19 +8,19 @@ const STRICT_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+{}:"<>?~`])\S{6,}$/;
 
 const validationSchema = Yup.object({
-    firstName: Yup.string().required('First name is required')
-        .min(2, 'Should be at least 2 characters')
-        .max(15, 'Should be less than 15 characters'),
-    lastName: Yup.string().required('Last name is required')
-        .min(2, 'Should be at least 2 characters')
-        .max(15, 'Should be less than 15 characters'),
-    email: Yup.string().required('Email is required')
-        .matches(STRICT_EMAIL_REGEX, 'Email is not valid'),
-    password: Yup.string().required('Password is required')
-        .min(6, 'Should be at least 6 characters')
-        .matches(PASSWORD_REGEX, 'Password must contain: 1 Uppercase, 1 Number, and 1 Symbol.'),
-    confirmPassword: Yup.string().required('Confirm password is required')
-        .oneOf([Yup.ref('password'), null], 'Passwords must match'),
+    firstName: Yup.string().required('Обов`язкове поле')
+        .min(2, 'Мінімум 2 символи')
+        .max(15, 'Максимум 15 символів'),
+    lastName: Yup.string().required('Обов`язкове поле')
+        .min(2, 'Мінімум 2 символи')
+        .max(15, 'Максимум 15 символів'),
+    email: Yup.string().required('Обов`язкове поле')
+        .matches(STRICT_EMAIL_REGEX, 'Некоректний Email'),
+    password: Yup.string().required('Обов`язкове поле')
+        .min(6, 'Мінімум 6 символів')
+        .matches(PASSWORD_REGEX, 'Пароль мє містити: 1 велику літеру, 1 цифру, and 1 спеціальний символ.'),
+    confirmPassword: Yup.string().required('Обов`язкове поле')
+        .oneOf([Yup.ref('password'), null], 'Паролі мають співпадати'),
 })
 
 function RegistrationForm() {
@@ -42,7 +42,7 @@ function RegistrationForm() {
             const userExists = existingUsers.find(user => user.email === values.email);
 
             if (userExists) {
-                setFieldError('email', 'This email address is already registered.');
+                setFieldError('email', 'Такий email вже зареєстрований.');
                 setSubmitting(false);
             } else {
                 const newUser = {
@@ -63,7 +63,7 @@ function RegistrationForm() {
 
     return (
         <div className="reg-form-container">
-            <h1>Registration</h1>
+            <h1>Реєстрація</h1>
             <form onSubmit={formik.handleSubmit}>
                 <div>
                     {formik.errors.firstName && <p className="error">{formik.errors.firstName}</p>}
@@ -71,7 +71,7 @@ function RegistrationForm() {
                         type="text"
                         name="firstName"
                         value={formik.values.firstName}
-                        placeholder="Enter firstName"
+                        placeholder="Ім`я"
                         onChange={formik.handleChange}
                     />
                     {formik.errors.lastName && <p className="error">{formik.errors.lastName}</p>}
@@ -79,7 +79,7 @@ function RegistrationForm() {
                         type="text"
                         name="lastName"
                         value={formik.values.lastName}
-                        placeholder="Enter lastName"
+                        placeholder="Прізвище"
                         onChange={formik.handleChange}
                     />
                     {formik.errors.email && <p className="error">{formik.errors.email}</p>}
@@ -87,7 +87,7 @@ function RegistrationForm() {
                         type="text"
                         name="email"
                         value={formik.values.email}
-                        placeholder="Enter email"
+                        placeholder="Email"
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                     />
@@ -96,7 +96,7 @@ function RegistrationForm() {
                         type="password"
                         name="password"
                         value={formik.values.password}
-                        placeholder="Enter password"
+                        placeholder="Пароль"
                         onChange={formik.handleChange}
                     />
                     {formik.errors.confirmPassword && <p className="error">{formik.errors.confirmPassword}</p>}
@@ -104,10 +104,10 @@ function RegistrationForm() {
                         type="password"
                         name="confirmPassword"
                         value={formik.values.confirmPassword}
-                        placeholder="Confirm Password"
+                        placeholder="Підтвердіть пароль"
                         onChange={formik.handleChange}
                     />
-                    <button disabled={!(formik.isValid && formik.dirty) || formik.isSubmitting}>Sign up</button>
+                    <button disabled={!(formik.isValid && formik.dirty) || formik.isSubmitting}>Зареєструватись</button>
                 </div>
             </form>
         </div>
